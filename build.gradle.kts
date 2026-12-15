@@ -99,7 +99,6 @@ kotlin {
 
     tvosSimulatorArm64()
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
         nodejs()
@@ -107,7 +106,7 @@ kotlin {
 
     @OptIn(ExperimentalWasmDsl::class)
     wasmWasi {
-        nodejs()
+        wasmtime()
     }
 
     watchosArm64()
