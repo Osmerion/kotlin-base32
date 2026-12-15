@@ -1,0 +1,41 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.osmerion.kotlin:kotlin-base32>
+open annotation class com.osmerion.kotlin.io.encoding/ExperimentalEncodingApi : kotlin/Annotation { // com.osmerion.kotlin.io.encoding/ExperimentalEncodingApi|null[0]
+    constructor <init>() // com.osmerion.kotlin.io.encoding/ExperimentalEncodingApi.<init>|<init>(){}[0]
+}
+
+open class com.osmerion.kotlin.io.encoding/Base32 { // com.osmerion.kotlin.io.encoding/Base32|null[0]
+    final fun <#A1: kotlin.text/Appendable> encodeToAppendable(kotlin/ByteArray, #A1, kotlin/Int = ..., kotlin/Int = ...): #A1 // com.osmerion.kotlin.io.encoding/Base32.encodeToAppendable|encodeToAppendable(kotlin.ByteArray;0:0;kotlin.Int;kotlin.Int){0§<kotlin.text.Appendable>}[0]
+    final fun decode(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...): kotlin/ByteArray // com.osmerion.kotlin.io.encoding/Base32.decode|decode(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun decode(kotlin/CharSequence, kotlin/Int = ..., kotlin/Int = ...): kotlin/ByteArray // com.osmerion.kotlin.io.encoding/Base32.decode|decode(kotlin.CharSequence;kotlin.Int;kotlin.Int){}[0]
+    final fun decodeIntoByteArray(kotlin/ByteArray, kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): kotlin/Int // com.osmerion.kotlin.io.encoding/Base32.decodeIntoByteArray|decodeIntoByteArray(kotlin.ByteArray;kotlin.ByteArray;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun decodeIntoByteArray(kotlin/CharSequence, kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): kotlin/Int // com.osmerion.kotlin.io.encoding/Base32.decodeIntoByteArray|decodeIntoByteArray(kotlin.CharSequence;kotlin.ByteArray;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun encode(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...): kotlin/String // com.osmerion.kotlin.io.encoding/Base32.encode|encode(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun encodeIntoByteArray(kotlin/ByteArray, kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...): kotlin/Int // com.osmerion.kotlin.io.encoding/Base32.encodeIntoByteArray|encodeIntoByteArray(kotlin.ByteArray;kotlin.ByteArray;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+    final fun encodeToByteArray(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...): kotlin/ByteArray // com.osmerion.kotlin.io.encoding/Base32.encodeToByteArray|encodeToByteArray(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun withPadding(com.osmerion.kotlin.io.encoding/Base32.PaddingOption): com.osmerion.kotlin.io.encoding/Base32 // com.osmerion.kotlin.io.encoding/Base32.withPadding|withPadding(com.osmerion.kotlin.io.encoding.Base32.PaddingOption){}[0]
+
+    final enum class PaddingOption : kotlin/Enum<com.osmerion.kotlin.io.encoding/Base32.PaddingOption> { // com.osmerion.kotlin.io.encoding/Base32.PaddingOption|null[0]
+        enum entry ABSENT // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.ABSENT|null[0]
+        enum entry ABSENT_OPTIONAL // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.ABSENT_OPTIONAL|null[0]
+        enum entry PRESENT // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.PRESENT|null[0]
+        enum entry PRESENT_OPTIONAL // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.PRESENT_OPTIONAL|null[0]
+
+        final val entries // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.entries|#static{}entries[0]
+            final fun <get-entries>(): kotlin.enums/EnumEntries<com.osmerion.kotlin.io.encoding/Base32.PaddingOption> // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.entries.<get-entries>|<get-entries>#static(){}[0]
+
+        final fun valueOf(kotlin/String): com.osmerion.kotlin.io.encoding/Base32.PaddingOption // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.valueOf|valueOf#static(kotlin.String){}[0]
+        final fun values(): kotlin/Array<com.osmerion.kotlin.io.encoding/Base32.PaddingOption> // com.osmerion.kotlin.io.encoding/Base32.PaddingOption.values|values#static(){}[0]
+    }
+
+    final object Default : com.osmerion.kotlin.io.encoding/Base32 { // com.osmerion.kotlin.io.encoding/Base32.Default|null[0]
+        final val ExtendedHex // com.osmerion.kotlin.io.encoding/Base32.Default.ExtendedHex|{}ExtendedHex[0]
+            final fun <get-ExtendedHex>(): com.osmerion.kotlin.io.encoding/Base32 // com.osmerion.kotlin.io.encoding/Base32.Default.ExtendedHex.<get-ExtendedHex>|<get-ExtendedHex>(){}[0]
+    }
+}

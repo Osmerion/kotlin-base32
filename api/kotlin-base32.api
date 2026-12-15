@@ -1,6 +1,5 @@
 public class com/osmerion/kotlin/io/encoding/Base32 {
 	public static final field Default Lcom/osmerion/kotlin/io/encoding/Base32$Default;
-	public synthetic fun <init> (ZLcom/osmerion/kotlin/io/encoding/Base32$PaddingOption;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun decode (Ljava/lang/CharSequence;)[B
 	public final fun decode (Ljava/lang/CharSequence;I)[B
 	public final fun decode (Ljava/lang/CharSequence;II)[B
