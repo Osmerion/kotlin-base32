@@ -122,7 +122,7 @@ kotlin {
             }
         }
 
-        val nativeAndWasmMain by registering {
+        val nativeAndWasmMain = register("nativeAndWasmMain") {
             dependsOn(commonMain.get())
         }
 
