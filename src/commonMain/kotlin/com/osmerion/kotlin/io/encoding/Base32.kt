@@ -398,7 +398,7 @@ public open class Base32 private constructor(
             bits = bits and 0xFFFFFF
         } else if ((shiftTo == 20) or (shiftTo == 25)) {
             destination[destinationIndex++] = (bits shr 32).toByte()
-            bits = bits and 0xFFFFFFF
+            bits = bits and 0xFFFFFFFF
         } else if (shiftTo == 30) {
             throw IllegalArgumentException("The last unit of input does not have enough bits")
         }

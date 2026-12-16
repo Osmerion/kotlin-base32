@@ -665,4 +665,12 @@ class Base32Test {
         }
     }
 
+    @Test
+    fun rejectNonZeroPaddingBits() {
+        testDecode(Base32, "ME======", "a".encodeToByteArray())
+        assertFailsWith<IllegalArgumentException> { Base32.decode("MF======") }
+        assertFailsWith<IllegalArgumentException> { Base32.decode("MG======") }
+        assertFailsWith<IllegalArgumentException> { Base32.decode("MH======") }
+    }
+
 }
