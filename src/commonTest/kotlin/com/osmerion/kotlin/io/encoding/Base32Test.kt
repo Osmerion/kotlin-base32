@@ -53,12 +53,11 @@ class Base32Test {
         Base32.ExtendedHex to "ExtendedHex"
     )
 
-    @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
     @Test
     fun index() {
         val bytes = bytes(0b0000_0100, 0b0010_0000, 0b1100_0100, 0b0001_0100, 0b0110_0001, 0b1100_1000)
 
-        for ((base32, scheme) in codecs) {
+        for ([base32, scheme] in codecs) {
             val symbols = when (base32) {
                 Base32 -> "AQQMIFDBZA======"
                 Base32.ExtendedHex -> "0GGC8531P0======"
@@ -100,9 +99,10 @@ class Base32Test {
 
                 assertTrue(destination.all { it == 0.toByte() })
 
-                var length = base32.encodeIntoByteArray(bytes, destination, endIndex = 5)
+                val length = base32.encodeIntoByteArray(bytes, destination, endIndex = 5)
                 assertContentEquals(symbols.encodeToByteArray(0, 8), destination.copyOf(length))
-                length += base32.encodeIntoByteArray(bytes, destination, destinationOffset = length, startIndex = 5)
+
+                base32.encodeIntoByteArray(bytes, destination, destinationOffset = length, startIndex = 5)
                 assertContentEquals(symbols.encodeToByteArray(), destination)
             }
 
@@ -124,9 +124,10 @@ class Base32Test {
 
                 assertTrue(destination.all { it == 0.toByte() })
 
-                var length = base32.decodeIntoByteArray(symbols, destination, endIndex = 8)
+                val length = base32.decodeIntoByteArray(symbols, destination, endIndex = 8)
                 assertContentEquals(bytes.copyOfRange(0, 5), destination.copyOf(length))
-                length += base32.decodeIntoByteArray(symbols, destination, destinationOffset = length, startIndex = 8)
+
+                base32.decodeIntoByteArray(symbols, destination, destinationOffset = length, startIndex = 8)
                 assertContentEquals(bytes, destination)
             }
 
@@ -149,9 +150,10 @@ class Base32Test {
 
                 assertTrue(destination.all { it == 0.toByte() })
 
-                var length = base32.decodeIntoByteArray(symbolBytes, destination, endIndex = 8)
+                val length = base32.decodeIntoByteArray(symbolBytes, destination, endIndex = 8)
                 assertContentEquals(bytes.copyOfRange(0, 5), destination.copyOf(length))
-                length += base32.decodeIntoByteArray(symbolBytes, destination, destinationOffset = length, startIndex = 8)
+
+                base32.decodeIntoByteArray(symbolBytes, destination, destinationOffset = length, startIndex = 8)
                 assertContentEquals(bytes, destination)
             }
 
@@ -221,7 +223,7 @@ class Base32Test {
                 assertFailsWith<IllegalArgumentException>("$configuredScheme <$symbols>") {
                     configuredCodec.decode(symbols)
                 }.also { exception ->
-                    assertEquals("The last unit of input does not have enough bits", exception.message)
+                    assertContains(exception.message!!, "The last group of the input has an invalid number of symbols")
                 }
             }
 
@@ -360,7 +362,7 @@ class Base32Test {
                 assertFailsWith<IllegalArgumentException>("$configuredScheme <$symbols>") {
                     configuredCodec.decode(symbols)
                 }.also { exception ->
-                    assertEquals("The last unit of input does not have enough bits", exception.message)
+                    assertContains(exception.message!!, "The last group of the input has an invalid number of symbols")
                 }
             }
 
@@ -377,7 +379,7 @@ class Base32Test {
 
             val missingOnePadChar = listOf("CPNMU==", "CPNMU==a", "CPNMUOJ1E8=====", "CPNMUOJ1E8=====\u0000")
             for (symbols in missingOnePadChar) {
-                val errorMessage = if (paddingOption == Base32.PaddingOption.ABSENT)
+                val errorMessage = if (paddingOption == ABSENT)
                     "The padding option is set to ABSENT"
                 else
                     "Missing pad characters at index"
@@ -504,7 +506,7 @@ class Base32Test {
 
     @Test
     fun encodeSize() {
-        for ((codec, _) in codecs) {
+        for ([codec, _] in codecs) {
             val paddingPresent = Base32.PaddingOption.entries.filter { it.isPresentOnEncode() }
             for (paddingOption in paddingPresent) {
                 val configuredCodec = codec.withPadding(paddingOption)
@@ -604,7 +606,7 @@ class Base32Test {
             )
         }
 
-        for ((codec, _) in codecs) {
+        for ([codec, _] in codecs) {
             assertFailsWith<IllegalArgumentException> {
                 codec.decode(ByteArray(1), 0, 1)
             }.also { exception ->

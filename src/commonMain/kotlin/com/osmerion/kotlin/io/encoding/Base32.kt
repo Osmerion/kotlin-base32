@@ -338,7 +338,7 @@ public open class Base32 private constructor(
         var bits: Long = 0
         var shiftTo = 35
 
-        val requiresPadding = ((startIndex - endIndex) % symbolsPerGroup) != 0
+        val requiresPadding = ((endIndex - startIndex) % symbolsPerGroup) != 0
         var hasPadding = false
 
         while (sourceIndex < endIndex) {
@@ -382,26 +382,31 @@ public open class Base32 private constructor(
             }
         }
 
-        if (shiftTo == 0 || shiftTo == 5) {
-            destination[destinationIndex++] = (bits shr 32).toByte()
-            destination[destinationIndex++] = (bits shr 24).toByte()
-            destination[destinationIndex++] = (bits shr 16).toByte()
-            destination[destinationIndex++] = (bits shr 8).toByte()
-            bits = bits and 0xFF
-        } else if (shiftTo == 10) {
-            destination[destinationIndex++] = (bits shr 32).toByte()
-            destination[destinationIndex++] = (bits shr 24).toByte()
-            destination[destinationIndex++] = (bits shr 16).toByte()
-            bits = bits and 0xFFFF
-        } else if (shiftTo == 15) {
-            destination[destinationIndex++] = (bits shr 32).toByte()
-            destination[destinationIndex++] = (bits shr 24).toByte()
-            bits = bits and 0xFFFFFF
-        } else if ((shiftTo == 20) or (shiftTo == 25)) {
-            destination[destinationIndex++] = (bits shr 32).toByte()
-            bits = bits and 0xFFFFFFFF
-        } else if (shiftTo == 30) {
-            throw IllegalArgumentException("The last unit of input does not have enough bits")
+        when (shiftTo) {
+            0 -> {
+                destination[destinationIndex++] = (bits shr 32).toByte()
+                destination[destinationIndex++] = (bits shr 24).toByte()
+                destination[destinationIndex++] = (bits shr 16).toByte()
+                destination[destinationIndex++] = (bits shr 8).toByte()
+                bits = bits and 0xFF
+            }
+            10 -> {
+                destination[destinationIndex++] = (bits shr 32).toByte()
+                destination[destinationIndex++] = (bits shr 24).toByte()
+                destination[destinationIndex++] = (bits shr 16).toByte()
+                bits = bits and 0xFFFF
+            }
+            15 -> {
+                destination[destinationIndex++] = (bits shr 32).toByte()
+                destination[destinationIndex++] = (bits shr 24).toByte()
+                bits = bits and 0xFFFFFF
+            }
+            25 -> {
+                destination[destinationIndex++] = (bits shr 32).toByte()
+                bits = bits and 0xFFFFFFFF
+            }
+            35 -> {}
+            else -> throw IllegalArgumentException("The last group of the input has an invalid number of symbols: ${(35 - shiftTo) / bitsPerSymbol}")
         }
 
         if (requiresPadding && !hasPadding && paddingOption == PaddingOption.PRESENT)
@@ -415,7 +420,7 @@ public open class Base32 private constructor(
 
         if (sourceIndex < endIndex) {
             val symbol = source[sourceIndex].toInt() and 0xFF
-            throw IllegalArgumentException("Symbol '${symbol.toChar()}'(${symbol.toString(radix = 8)}) at index ${sourceIndex - 1} is prohibited after the pad character")
+            throw IllegalArgumentException("Symbol '${symbol.toChar()}'(${symbol.toString(radix = 8)}) at index ${sourceIndex} is prohibited after the pad character")
         }
 
         return destinationIndex - destinationOffset
