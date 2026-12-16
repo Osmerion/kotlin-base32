@@ -431,7 +431,7 @@ public open class Base32 private constructor(
         }
 
         var paddings = 0
-        for (i in 1..7) {
+        for (i in 1..min(6, symbols)) {
             if (source[endIndex - i] == padSymbol) {
                 paddings++
             } else {
