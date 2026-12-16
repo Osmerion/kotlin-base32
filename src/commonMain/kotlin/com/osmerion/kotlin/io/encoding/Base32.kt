@@ -638,31 +638,23 @@ public open class Base32 private constructor(
         var srcOffset = startIndex
         var dstOffset = destinationOffset
 
-        val slen: Int = ((endIndex - srcOffset) / 5) * 5
-        val sl = srcOffset + slen
+        val fullGroupsEnd = srcOffset + ((endIndex - srcOffset) / bytesPerGroup) * bytesPerGroup
 
-        while (srcOffset < sl) {
-            val sl0 = min((srcOffset + slen).toDouble(), sl.toDouble()).toInt()
+        while (srcOffset < fullGroupsEnd) {
+            val bits: Long = (source[srcOffset++].toInt() and 0xFF).toLong() shl 32 or
+                ((source[srcOffset++].toInt() and 0xFF).toLong() shl 24) or
+                ((source[srcOffset++].toInt() and 0xFF).toLong() shl 16) or
+                ((source[srcOffset++].toInt() and 0xFF).toLong() shl 8) or
+                (source[srcOffset++].toInt() and 0xFF).toLong()
 
-            while (srcOffset < sl) {
-                val bits: Long = (source[srcOffset++].toInt() and 0xFF).toLong() shl 32 or
-                    ((source[srcOffset++].toInt() and 0xFF).toLong() shl 24) or
-                    ((source[srcOffset++].toInt() and 0xFF).toLong() shl 16) or
-                    ((source[srcOffset++].toInt() and 0xFF).toLong() shl 8) or
-                    (source[srcOffset++].toInt() and 0xFF).toLong()
-
-                destination[dstOffset++] = alphabet[((bits ushr 35) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 30) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 25) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 20) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 15) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 10) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[((bits ushr 5) and 31L).toInt()]
-                destination[dstOffset++] = alphabet[(bits and 31L).toInt()]
-            }
-
-            dstOffset += (sl0 - srcOffset) / 5 * 8
-            srcOffset = sl0
+            destination[dstOffset++] = alphabet[((bits ushr 35) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 30) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 25) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 20) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 15) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 10) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[((bits ushr 5) and 31L).toInt()]
+            destination[dstOffset++] = alphabet[(bits and 31L).toInt()]
         }
 
         if (srcOffset < endIndex) { // 1-4 leftover bytes
