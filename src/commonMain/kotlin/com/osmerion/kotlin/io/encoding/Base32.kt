@@ -354,20 +354,21 @@ public open class Base32 private constructor(
                 break
             }
 
-            var b: Int = source[sourceIndex].toInt() and 0xFF
-            if ((decodeMap[b].also { b = it }) < 0) {
-                if (b == -2) { // padding byte '='
+            val symbol = source[sourceIndex].toInt() and 0xFF
+            val decoded = decodeMap[symbol]
+            if (decoded < 0) {
+                if (decoded == -2) { // padding byte '='
                     sourceIndex = handlePaddingSymbol(source, sourceIndex, endIndex, shiftTo)
                     hasPadding = true
                     break
                 } else {
-                    throw IllegalArgumentException("Invalid symbol '${b.toChar()}'(${b.toString(radix = 8)}) at index $sourceIndex")
+                    throw IllegalArgumentException("Invalid symbol '${symbol.toChar()}'(${symbol.toString(radix = 8)}) at index $sourceIndex")
                 }
             } else {
                 sourceIndex += 1
             }
 
-            bits = bits or (b.toLong() shl shiftTo)
+            bits = bits or (decoded.toLong() shl shiftTo)
             shiftTo -= bitsPerSymbol
 
             if (shiftTo < 0) {
